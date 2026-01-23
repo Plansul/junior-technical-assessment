@@ -48,10 +48,11 @@ export function DeleteCategoryDialog({
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel onClick={onClose}>Cancelar</AlertDialogCancel>
+          <AlertDialogCancel onClick={onClose} className="cursor-pointer">Cancelar</AlertDialogCancel>
           <AlertDialogAction
             onClick={handleDelete}
             disabled={deleteCategoryMutation.isPending}
+            className="cursor-pointer"
           >
             {deleteCategoryMutation.isPending ? "Excluindo..." : "Excluir"}
           </AlertDialogAction>

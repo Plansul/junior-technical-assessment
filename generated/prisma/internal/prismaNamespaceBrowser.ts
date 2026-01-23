@@ -53,8 +53,7 @@ export const AnyNull = runtime.AnyNull
 export const ModelName = {
   categorias: 'categorias',
   estoque_movimentacoes: 'estoque_movimentacoes',
-  produtos: 'produtos',
-  estoque: 'estoque'
+  produtos: 'produtos'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -63,12 +62,12 @@ export type ModelName = (typeof ModelName)[keyof typeof ModelName]
  * Enums
  */
 
-export const TransactionIsolationLevel = {
+export const TransactionIsolationLevel = runtime.makeStrictEnum({
   ReadUncommitted: 'ReadUncommitted',
   ReadCommitted: 'ReadCommitted',
   RepeatableRead: 'RepeatableRead',
   Serializable: 'Serializable'
-} as const
+} as const)
 
 export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel]
 
@@ -86,8 +85,8 @@ export type CategoriasScalarFieldEnum = (typeof CategoriasScalarFieldEnum)[keyof
 export const Estoque_movimentacoesScalarFieldEnum = {
   id: 'id',
   produto_id: 'produto_id',
-  quantidade: 'quantidade',
   tipo: 'tipo',
+  quantidade: 'quantidade',
   criado_em: 'criado_em'
 } as const
 
@@ -99,22 +98,13 @@ export const ProdutosScalarFieldEnum = {
   categoria_id: 'categoria_id',
   sku: 'sku',
   nome: 'nome',
+  estoque: 'estoque',
   estoque_minimo: 'estoque_minimo',
   marca: 'marca',
   criado_em: 'criado_em'
 } as const
 
 export type ProdutosScalarFieldEnum = (typeof ProdutosScalarFieldEnum)[keyof typeof ProdutosScalarFieldEnum]
-
-
-export const EstoqueScalarFieldEnum = {
-  id: 'id',
-  produto_id: 'produto_id',
-  quantidade: 'quantidade',
-  atualizado_em: 'atualizado_em'
-} as const
-
-export type EstoqueScalarFieldEnum = (typeof EstoqueScalarFieldEnum)[keyof typeof EstoqueScalarFieldEnum]
 
 
 export const SortOrder = {

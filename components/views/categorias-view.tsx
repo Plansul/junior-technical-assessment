@@ -55,7 +55,7 @@ export function CategoriasView() {
           <Input placeholder="Buscar categorias..." className="max-w-sm" />
         }
         actionButtons={[
-          <Button key="new-category" onClick={() => setIsAddModalOpen(true)}>
+          <Button key="new-category" className="cursor-pointer" onClick={() => setIsAddModalOpen(true)}>
             Nova Categoria
           </Button>,
         ]}

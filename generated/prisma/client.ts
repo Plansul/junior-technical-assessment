@@ -54,8 +54,3 @@ export type estoque_movimentacoes = Prisma.estoque_movimentacoesModel
  * 
  */
 export type produtos = Prisma.produtosModel
-/**
- * Model estoque
- * 
- */
-export type estoque = Prisma.estoqueModel

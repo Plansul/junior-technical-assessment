@@ -84,9 +84,9 @@ export function DataTable<TData extends { id: string }, TValue>({
                       {header.isPlaceholder
                         ? null
                         : flexRender(
-                            header.column.columnDef.header,
-                            header.getContext(),
-                          )}
+                          header.column.columnDef.header,
+                          header.getContext(),
+                        )}
                     </TableHead>
                   );
                 })}
@@ -119,7 +119,7 @@ export function DataTable<TData extends { id: string }, TValue>({
                         <Button
                           variant="ghost"
                           onClick={() => onEdit(row.original.id)} // Assuming id field exists
-                          className="mr-2"
+                          className="mr-2 cursor-pointer"
                         >
                           Edit
                         </Button>
@@ -128,6 +128,7 @@ export function DataTable<TData extends { id: string }, TValue>({
                         <Button
                           variant="ghost"
                           onClick={() => onDelete(row.original.id)} // Assuming id field exists
+                          className="cursor-pointer"
                         >
                           Delete
                         </Button>
@@ -155,6 +156,7 @@ export function DataTable<TData extends { id: string }, TValue>({
           size="sm"
           onClick={() => table.previousPage()}
           disabled={!table.getCanPreviousPage()}
+          className="cursor-pointer"
         >
           Previous
         </Button>
@@ -163,6 +165,7 @@ export function DataTable<TData extends { id: string }, TValue>({
           size="sm"
           onClick={() => table.nextPage()}
           disabled={!table.getCanNextPage()}
+          className="cursor-pointer"
         >
           Next
         </Button>

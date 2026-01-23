@@ -48,10 +48,11 @@ export function DeleteProductDialog({
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel onClick={onClose}>Cancelar</AlertDialogCancel>
+          <AlertDialogCancel onClick={onClose} className="cursor-pointer">Cancelar</AlertDialogCancel>
           <AlertDialogAction
             onClick={handleDelete}
             disabled={deleteProdutoMutation.isPending}
+            className="cursor-pointer"
           >
             {deleteProdutoMutation.isPending ? "Excluindo..." : "Excluir"}
           </AlertDialogAction>

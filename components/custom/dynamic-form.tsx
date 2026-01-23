@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
@@ -15,8 +14,8 @@ interface DynamicFormProps<T extends z.ZodType<any, any, any>> {
     name: keyof z.infer<T>;
     label: string;
     placeholder?: string;
-    type?: string; // For input fields
-    options?: { label: string; value: string }[]; // For select fields
+    type?: string; 
+    options?: { label: string; value: string }[];
     component: "input" | "select";
   }>;
   submitButtonText?: string;
@@ -59,7 +58,7 @@ export function DynamicForm<T extends z.ZodType<any, any, any>>({
             )}
           </div>
         ))}
-        <Button type="submit" disabled={isSubmitting}>
+        <Button type="submit" disabled={isSubmitting} className="cursor-pointer">
           {isSubmitting ? "Submitting..." : submitButtonText}
         </Button>
       </form>

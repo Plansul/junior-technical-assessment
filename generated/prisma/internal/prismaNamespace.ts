@@ -80,12 +80,12 @@ export type PrismaVersion = {
 }
 
 /**
- * Prisma Client JS version: 7.2.0
- * Query Engine version: 0c8ef2ce45c83248ab3df073180d5eda9e8be7a3
+ * Prisma Client JS version: 7.3.0
+ * Query Engine version: 9d6ad21cbbceab97458517b147a6a09ff43aa735
  */
 export const prismaVersion: PrismaVersion = {
-  client: "7.2.0",
-  engine: "0c8ef2ce45c83248ab3df073180d5eda9e8be7a3"
+  client: "7.3.0",
+  engine: "9d6ad21cbbceab97458517b147a6a09ff43aa735"
 }
 
 /**
@@ -386,8 +386,7 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 export const ModelName = {
   categorias: 'categorias',
   estoque_movimentacoes: 'estoque_movimentacoes',
-  produtos: 'produtos',
-  estoque: 'estoque'
+  produtos: 'produtos'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -403,7 +402,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "categorias" | "estoque_movimentacoes" | "produtos" | "estoque"
+    modelProps: "categorias" | "estoque_movimentacoes" | "produtos"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -629,80 +628,6 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
-    estoque: {
-      payload: Prisma.$estoquePayload<ExtArgs>
-      fields: Prisma.estoqueFieldRefs
-      operations: {
-        findUnique: {
-          args: Prisma.estoqueFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$estoquePayload> | null
-        }
-        findUniqueOrThrow: {
-          args: Prisma.estoqueFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$estoquePayload>
-        }
-        findFirst: {
-          args: Prisma.estoqueFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$estoquePayload> | null
-        }
-        findFirstOrThrow: {
-          args: Prisma.estoqueFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$estoquePayload>
-        }
-        findMany: {
-          args: Prisma.estoqueFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$estoquePayload>[]
-        }
-        create: {
-          args: Prisma.estoqueCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$estoquePayload>
-        }
-        createMany: {
-          args: Prisma.estoqueCreateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        createManyAndReturn: {
-          args: Prisma.estoqueCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$estoquePayload>[]
-        }
-        delete: {
-          args: Prisma.estoqueDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$estoquePayload>
-        }
-        update: {
-          args: Prisma.estoqueUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$estoquePayload>
-        }
-        deleteMany: {
-          args: Prisma.estoqueDeleteManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateMany: {
-          args: Prisma.estoqueUpdateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.estoqueUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$estoquePayload>[]
-        }
-        upsert: {
-          args: Prisma.estoqueUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$estoquePayload>
-        }
-        aggregate: {
-          args: Prisma.EstoqueAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateEstoque>
-        }
-        groupBy: {
-          args: Prisma.estoqueGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.EstoqueGroupByOutputType>[]
-        }
-        count: {
-          args: Prisma.estoqueCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.EstoqueCountAggregateOutputType> | number
-        }
-      }
-    }
   }
 } & {
   other: {
@@ -755,8 +680,8 @@ export type CategoriasScalarFieldEnum = (typeof CategoriasScalarFieldEnum)[keyof
 export const Estoque_movimentacoesScalarFieldEnum = {
   id: 'id',
   produto_id: 'produto_id',
-  quantidade: 'quantidade',
   tipo: 'tipo',
+  quantidade: 'quantidade',
   criado_em: 'criado_em'
 } as const
 
@@ -768,22 +693,13 @@ export const ProdutosScalarFieldEnum = {
   categoria_id: 'categoria_id',
   sku: 'sku',
   nome: 'nome',
+  estoque: 'estoque',
   estoque_minimo: 'estoque_minimo',
   marca: 'marca',
   criado_em: 'criado_em'
 } as const
 
 export type ProdutosScalarFieldEnum = (typeof ProdutosScalarFieldEnum)[keyof typeof ProdutosScalarFieldEnum]
-
-
-export const EstoqueScalarFieldEnum = {
-  id: 'id',
-  produto_id: 'produto_id',
-  quantidade: 'quantidade',
-  atualizado_em: 'atualizado_em'
-} as const
-
-export type EstoqueScalarFieldEnum = (typeof EstoqueScalarFieldEnum)[keyof typeof EstoqueScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -869,20 +785,6 @@ export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'In
  * Reference to a field of type 'Int[]'
  */
 export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
-    
-
-
-/**
- * Reference to a field of type 'tipo_movimentacao'
- */
-export type Enumtipo_movimentacaoFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'tipo_movimentacao'>
-    
-
-
-/**
- * Reference to a field of type 'tipo_movimentacao[]'
- */
-export type ListEnumtipo_movimentacaoFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'tipo_movimentacao[]'>
     
 
 
@@ -997,7 +899,6 @@ export type GlobalOmitConfig = {
   categorias?: Prisma.categoriasOmit
   estoque_movimentacoes?: Prisma.estoque_movimentacoesOmit
   produtos?: Prisma.produtosOmit
-  estoque?: Prisma.estoqueOmit
 }
 
 /* Types for Logging */
