@@ -1,5 +1,5 @@
 import prisma from '@/lib/db';
-import { estoque } from '@/generated/prisma/client';
+import { estoque, estoque_movimentacoes } from '@/generated/prisma/client';
 
 export const findAllEstoque = async (): Promise<estoque[]> => {
   return prisma.estoque.findMany({
@@ -9,6 +9,47 @@ export const findAllEstoque = async (): Promise<estoque[]> => {
           categorias: true,
         },
       },
+    },
+  });
+};
+
+export const findAllMovimentacoes = async (filtros?: {
+  tipo?: 'entrada' | 'saida';
+  produto_id?: bigint;
+  data_inicio?: Date;
+  data_fim?: Date;
+}): Promise<estoque_movimentacoes[]> => {
+  const where: any = {};
+
+  if (filtros?.tipo) {
+    where.tipo = filtros.tipo;
+  }
+
+  if (filtros?.produto_id) {
+    where.produto_id = filtros.produto_id;
+  }
+
+  if (filtros?.data_inicio || filtros?.data_fim) {
+    where.criado_em = {};
+    if (filtros.data_inicio) {
+      where.criado_em.gte = filtros.data_inicio;
+    }
+    if (filtros.data_fim) {
+      where.criado_em.lte = filtros.data_fim;
+    }
+  }
+
+  return prisma.estoque_movimentacoes.findMany({
+    where,
+    include: {
+      produtos: {
+        include: {
+          categorias: true,
+        },
+      },
+    },
+    orderBy: {
+      criado_em: 'desc',
     },
   });
 };
