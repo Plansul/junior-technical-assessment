@@ -4,6 +4,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { CategoriasView } from "@/components/views/categorias-view";
 import { ProdutosView } from "@/components/views/produtos-view";
 import { EstoqueView } from "@/components/views/estoque-view";
+import { MovimentacoesView } from "@/components/views/movimentacoes-view";
 
 export default function Home() {
   return (
@@ -29,10 +30,7 @@ export default function Home() {
           <EstoqueView />
         </TabsContent>
         <TabsContent value="movimentacoes">
-          {/* MovimentacoesView será criada na FASE E */}
-          <div className="text-center py-10 text-muted-foreground">
-            Histórico de Movimentações (em breve)
-          </div>
+          <MovimentacoesView />
         </TabsContent>
       </Tabs>
     </main>
