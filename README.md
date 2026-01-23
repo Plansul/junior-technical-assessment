@@ -121,7 +121,7 @@ Siga os passos abaixo para configurar e executar o projeto em seu ambiente de de
 
 1.  **Clone o repositório:**
     ```bash
-    git clone https://github.com/Plansul/junior-technical-assessment.githttps://github.com/Plansul/junior-technical-assessment.git
+    git clone https://github.com/Plansul/junior-technical-assessment.git
     cd junior-technical-assessment
     ```
 
