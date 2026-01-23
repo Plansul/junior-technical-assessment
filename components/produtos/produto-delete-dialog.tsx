@@ -25,7 +25,11 @@ export function DeleteProductDialog({
   const deleteProdutoMutation = useDeleteProduto();
 
   const handleDelete = () => {
-    if (!productId) return;
+    if (!productId) {
+      toast.error("ID do produto não encontrado.");
+      return;
+    }
+
     deleteProdutoMutation.mutate(productId, {
       onSuccess: () => {
         toast.success("Produto excluído com sucesso!");
@@ -44,13 +48,14 @@ export function DeleteProductDialog({
           <AlertDialogTitle>Você tem certeza?</AlertDialogTitle>
           <AlertDialogDescription>
             Essa ação não pode ser desfeita. Isso excluirá permanentemente o
-            produto.
+            produto e removerá seu saldo histórico do estoque.
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel onClick={onClose}>Cancelar</AlertDialogCancel>
           <AlertDialogAction
             onClick={handleDelete}
+            className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
             disabled={deleteProdutoMutation.isPending}
           >
             {deleteProdutoMutation.isPending ? "Excluindo..." : "Excluir"}

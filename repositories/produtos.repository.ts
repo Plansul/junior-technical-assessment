@@ -14,20 +14,6 @@ export const findById = async (id: bigint): Promise<produtos | null> => {
   });
 };
 
-export const create = async (data: Omit<produtos, 'id' | 'criado_em'>): Promise<produtos> => {
-  const { sku, nome, categoria_id, estoque_minimo, marca } = data;
-
-  return prisma.produtos.create({
-    data: {
-      sku,
-      nome,
-      categoria_id,
-      estoque_minimo,
-      marca,
-    },
-  });
-};
-
 export const update = async (id: bigint, data: Partial<Omit<produtos, 'id' | 'criado_em'>>): Promise<produtos> => {
   return prisma.produtos.update({
     where: { id },
@@ -35,8 +21,20 @@ export const update = async (id: bigint, data: Partial<Omit<produtos, 'id' | 'cr
   });
 };
 
-export const remove = async (id: bigint): Promise<produtos> => {
+export const create = async (data: any) => {
+  return prisma.produtos.create({
+    data: {
+      nome: data.nome,
+      sku: data.sku,
+      marca: data.marca,
+      estoque_minimo: data.estoque_minimo,
+      categoria_id: data.categoria_id ? BigInt(data.categoria_id) : null,
+    }
+  });
+};
+
+export const remove = async (id: bigint) => {
   return prisma.produtos.delete({
-    where: { id },
+    where: { id }
   });
 };

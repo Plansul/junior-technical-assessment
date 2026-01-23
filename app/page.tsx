@@ -3,6 +3,8 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { CategoriasView } from "@/components/views/categorias-view";
 import { ProdutosView } from "@/components/views/produtos-view";
+import { EstoqueView } from "@/components/views/estoque-view"; // Importe a View de Estoque
+import { MovimentacoesView } from "@/components/views/movimentacoes-view"; // Importe a View de Histórico
 
 export default function Home() {
   return (
@@ -12,15 +14,27 @@ export default function Home() {
       </div>
 
       <Tabs defaultValue="categorias" className="w-full max-w-5xl">
-        <TabsList className="grid w-full grid-cols-2">
+        <TabsList className="w-full grid-cols-4 h-20">
           <TabsTrigger value="categorias">Categorias</TabsTrigger>
           <TabsTrigger value="produtos">Produtos</TabsTrigger>
-        </TabsList>
+          <TabsTrigger value="estoque">Estado do Estoque</TabsTrigger>
+          <TabsTrigger value="historico">Histórico</TabsTrigger>
+         </TabsList>
+        
         <TabsContent value="categorias">
           <CategoriasView />
         </TabsContent>
+        
         <TabsContent value="produtos">
           <ProdutosView />
+        </TabsContent>
+
+        <TabsContent value="estoque">
+          <EstoqueView />
+        </TabsContent>
+
+        <TabsContent value="historico">
+          <MovimentacoesView />
         </TabsContent>
       </Tabs>
     </main>
