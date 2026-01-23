@@ -28,6 +28,7 @@ export function ProdutosView() {
   const [productIdToDelete, setProductIdToDelete] = useState<string | null>(
     null,
   );
+  const [searchValue, setSearchValue] = useState<string>("");
 
   // Filtros
   const [categoriaFilter, setCategoriaFilter] = useState<string>("todos");
@@ -122,9 +123,16 @@ export function ProdutosView() {
         onEdit={handleEdit}
         onDelete={handleDelete}
         isLoading={isLoading}
+        searchValue={searchValue}
+        onSearchChange={setSearchValue}
         filterComponent={filterComponent}
         searchComponent={
-          <Input placeholder="Buscar produtos..." className="max-w-sm" />
+          <Input 
+            placeholder="Buscar por nome ou SKU..." 
+            className="max-w-sm"
+            value={searchValue}
+            onChange={(e) => setSearchValue(e.target.value)}
+          />
         }
         actionButtons={[
           <Button key="new-product" onClick={() => setIsAddModalOpen(true)}>

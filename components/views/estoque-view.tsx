@@ -20,6 +20,7 @@ export function EstoqueView() {
   const { data: estoque, isLoading, isError, error } = useEstoque();
   const { data: categorias } = useCategories();
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
+  const [searchValue, setSearchValue] = useState<string>("");
 
   // Filtros
   const [categoriaFilter, setCategoriaFilter] = useState<string>("todos");
@@ -103,9 +104,16 @@ export function EstoqueView() {
         columns={estoqueColumns}
         data={estoqueFiltrado}
         isLoading={isLoading}
+        searchValue={searchValue}
+        onSearchChange={setSearchValue}
         filterComponent={filterComponent}
         searchComponent={
-          <Input placeholder="Buscar no estoque..." className="max-w-sm" />
+          <Input 
+            placeholder="Buscar por produto ou SKU..." 
+            className="max-w-sm"
+            value={searchValue}
+            onChange={(e) => setSearchValue(e.target.value)}
+          />
         }
         actionButtons={[
           <Button key="new-movimentacao" onClick={() => setIsAddModalOpen(true)}>

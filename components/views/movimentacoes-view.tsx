@@ -15,6 +15,7 @@ export function MovimentacoesView() {
   const { data: movimentacoes, isLoading, isError, error } = useMovimentacoes();
   const { data: produtos } = useProdutos();
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
+  const [searchValue, setSearchValue] = useState<string>("");
   const [tipoFilter, setTipoFilter] = useState<string>("todos");
   const [produtoFilter, setProdutoFilter] = useState<string>("todos");
   const [dataInicio, setDataInicio] = useState<Date | undefined>();
@@ -69,8 +70,15 @@ export function MovimentacoesView() {
         columns={movimentacaoColumns}
         data={movimentacoesFiltradas || []}
         isLoading={isLoading}
+        searchValue={searchValue}
+        onSearchChange={setSearchValue}
         searchComponent={
-          <Input placeholder="Buscar movimentações..." className="max-w-sm" />
+          <Input 
+            placeholder="Buscar por produto..." 
+            className="max-w-sm"
+            value={searchValue}
+            onChange={(e) => setSearchValue(e.target.value)}
+          />
         }
         filterComponent={
           <div className="flex gap-2 items-center">
