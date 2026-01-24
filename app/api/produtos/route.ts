@@ -33,14 +33,22 @@ export async function POST(request: Request) {
       estoque_minimo,
       marca,
     });
+    
     const newProdutoSerialized = JSON.parse(
       JSON.stringify(newProduto, (key, value) =>
         typeof value === 'bigint' ? value.toString() : value
       )
     );
     return NextResponse.json(newProdutoSerialized, { status: 201 });
-  } catch (error) {
+  } catch (error: any) {
     console.error(error);
+    // Captura erro de SKU duplicado do Prisma (P2002)
+    if (error.code === 'P2002') {
+      return NextResponse.json(
+        { error: 'Já existe um produto cadastrado com este SKU.' }, 
+        { status: 400 }
+      );
+    }
     return NextResponse.json({ error: 'Falha ao criar produto' }, { status: 500 });
   }
 }

@@ -65,7 +65,7 @@ export function AddProductModal({
         onClose();
       },
       onError: (error) => {
-        toast.error(`Erro ao criar produto: ${error.message}`);
+        toast.error(error.message);
       },
     });
   };

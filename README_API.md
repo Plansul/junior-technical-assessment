@@ -32,3 +32,4 @@ Registra uma nova movimentação e atualiza o saldo automaticamente.
     "quantidade": 10,
     "tipo": "entrada"
   }
+

@@ -32,7 +32,7 @@ export function DeleteCategoryDialog({
         onClose();
       },
       onError: (error) => {
-        toast.error(`Erro ao excluir categoria: ${error.message}`);
+        toast.error(error.message);
       },
     });
   };

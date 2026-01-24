@@ -55,9 +55,17 @@ export async function DELETE(
     const id = BigInt((await params).id);
     await service.deleteCategoria(id);
     return new NextResponse(null, { status: 204 });
-  } catch (error) {
+  } catch (error: any) {
+    console.error(error);
+    // P2003: Falha na restrição de chave estrangeira (registros dependentes)
+    if (error.code === 'P2003') {
+      return NextResponse.json(
+        { error: 'Não é possível excluir esta categoria pois existem produtos vinculados a ela.' }, 
+        { status: 400 }
+      );
+    }
     if (error instanceof Error && error.message.includes('not found')) {
-      return NextResponse.json({ error: 'Categoria não encontrada para exclusão' }, { status: 404 });
+      return NextResponse.json({ error: 'Categoria não encontrada' }, { status: 404 });
     }
     return NextResponse.json({ error: 'Falha ao excluir categoria' }, { status: 500 });
   }

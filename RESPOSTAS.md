@@ -15,6 +15,23 @@ Este documento detalha as decisões técnicas, correções e melhorias implement
 - **Atomicidade com Transactions:** Para cumprir o requisito de que o estoque só deve ser alterado via movimentações, utilizei `prisma.$transaction`. Isso garante que o registro do histórico (`estoque_movimentacoes`) e a atualização do saldo (`estoque`) ocorram de forma atômica — ou ambos são salvos, ou nada é alterado em caso de erro.
 - **Regras de Negócio e Validação:** Implementei no `estoque.service` uma validação que impede saídas que resultariam em estoque negativo, retornando mensagens de erro claras para o usuário.
 
+### Tratamento de Erros e Experiência do Usuário (UX)
+
+Implementei um fluxo de tratamento de erros robusto que percorre todas as camadas da aplicação, garantindo que falhas técnicas do banco de dados sejam traduzidas em feedbacks compreensíveis para o usuário final.
+
+### Melhorias de Feedback na Interface
+- **Validação de SKU Duplicado:**
+  - **Problema:** Tentativas de criar produtos com SKUs já existentes geravam erros genéricos de servidor (500).
+  - **Solução:** A rota `POST /api/produtos` agora captura o erro `P2002` do Prisma (Unique Constraint) e retorna uma mensagem amigável: *"Já existe um produto cadastrado com este SKU"*.
+  
+- **Integridade Referencial em Categorias:**
+  - **Problema:** A exclusão de categorias com produtos vinculados falhava silenciosamente ou com erro técnico.
+  - **Solução:** Implementei a captura do erro `P2003` (Foreign Key Constraint) na rota `DELETE /api/categorias/[id]`. Agora o sistema informa ao usuário que a exclusão não é permitida enquanto houver dependências ativas.
+
+### Decisões de Arquitetura de Erros
+- **Propagação Limpa:** Os repositórios foram mantidos sem blocos `try/catch` internos para permitir que as exceções originais do Prisma cheguem intactas à camada de API, onde o tratamento de status HTTP (400, 404, 500) é centralizado.
+- **Notificações em Tempo Real:** No front-end, configurei os componentes `AddProductModal` e `DeleteCategoryDialog` para consumir o objeto de erro do React Query, exibindo as mensagens personalizadas via `sonner` (toasts).
+
 ### Frontend e UX (Busca e Filtros)
 
 - **Filtros Reativos (Parte 3 do Desafio):** Implementei um sistema de filtragem no frontend utilizando `useMemo` para as quatro abas principais.
@@ -40,5 +57,7 @@ Para um projeto desta escala, o uso de `Int` padrão ou `UUID` para chaves prim�
 ### Expansão de Regras de Negócio
 - **Gestão de Perdas:** Adicionar tipos de movimentação específicos para "Avaria", "Vencimento" ou "Roubo", permitindo separar saídas operacionais (vendas) de perdas patrimoniais.
 - **Relatórios de Giro de Estoque:** Utilizar o histórico de movimentações para calcular quais produtos saem mais rápido, auxiliando no planejamento de compras.
+
+
 
 ---
