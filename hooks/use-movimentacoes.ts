@@ -17,10 +17,19 @@ export const movimentacoesKeys = {
     byProduto: (produtoId: string) => ["estoque_movimentacoes", "produto", produtoId] as const,
 };
 
-export const useMovimentacoes = (): UseQueryResult<EstoqueMovimentacao[], Error> => {
+export interface MovimentacoesFilters {
+    search?: string;
+    tipo?: string;
+    statusEstoque?: string;
+    ordem?: string;
+}
+
+export const useMovimentacoes = (
+    filters?: MovimentacoesFilters
+): UseQueryResult<EstoqueMovimentacao[], Error> => {
     return useQuery<EstoqueMovimentacao[], Error>({
-        queryKey: movimentacoesKeys.all,
-        queryFn: () => movimentacoesService.getAll(),
+        queryKey: [...movimentacoesKeys.all, filters?.search, filters?.tipo, filters?.statusEstoque, filters?.ordem],
+        queryFn: () => movimentacoesService.getAll(filters),
         staleTime: 1000 * 60 * 2,
     });
 };

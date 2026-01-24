@@ -3,21 +3,15 @@ import { EstoqueItem } from "@/types/estoque.types";
 class EstoqueService {
     private readonly baseUrl = "/api/estoque";
 
-    async getAll(): Promise<EstoqueItem[]> {
-        const response = await fetch(this.baseUrl);
+    async getAll(filters?: { search?: string; status?: string }): Promise<EstoqueItem[]> {
+        const params = new URLSearchParams();
+        if (filters?.search) params.append("search", filters.search);
+        if (filters?.status) params.append("status", filters.status);
 
-        if (!response.ok) {
-            throw new Error("Erro ao buscar estoque");
-        }
-        const data = await response.json();
-        return data.map((item: any) => ({
-            id: item.id,
-            produto_id: item.id,
-            nome: item.nome,
-            sku: item.sku,
-            estoque: item.estoque,
-            estoque_minimo: item.estoque_minimo,
-        }));
+        const response = await fetch(`${this.baseUrl}?${params.toString()}`);
+        if (!response.ok) throw new Error("Erro ao buscar estoque");
+
+        return response.json();
     }
 
     async getById(id: string): Promise<EstoqueItem> {

@@ -26,11 +26,13 @@ export type CreateCategoriaPayload = z.infer<typeof createCategoriaSchema>;
 export type UpdateCategoriaPayload = z.infer<typeof updateCategoriaSchema>;
 
 // API Functions
-const fetchCategories = async (): Promise<Categoria[]> => {
-  const response = await fetch("/api/categorias");
-  if (!response.ok) {
-    throw new Error("Failed to fetch categories");
-  }
+const fetchCategories = async (filters?: { search?: string, ordem?: string }): Promise<Categoria[]> => {
+  const params = new URLSearchParams();
+  if (filters?.search) params.append("search", filters.search);
+  if (filters?.ordem) params.append("ordem", filters.ordem);
+
+  const response = await fetch(`/api/categorias?${params.toString()}`);
+  if (!response.ok) throw new Error("Failed to fetch categories");
   return response.json();
 };
 
@@ -87,10 +89,10 @@ const deleteCategory = async (id: string): Promise<void> => {
 };
 
 // React Query Hooks
-export const useCategories = () => {
+export const useCategories = (filters?: { search?: string, ordem?: string }) => {
   return useQuery<Categoria[], Error>({
-    queryKey: ["categorias"],
-    queryFn: fetchCategories,
+    queryKey: ["categorias", filters?.search, filters?.ordem],
+    queryFn: () => fetchCategories(filters),
   });
 };
 

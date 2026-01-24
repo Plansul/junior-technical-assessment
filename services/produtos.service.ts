@@ -1,18 +1,16 @@
 import * as repository from '@/repositories/produtos.repository';
-import { produtos } from '@/generated/prisma/client';
+import { Prisma, produtos } from '@/generated/prisma/client';
 
-export const getAllProdutos = async (): Promise<produtos[]> => {
-  return repository.findAll();
+export const getAllProdutos = async (filters?: { search?: string, categoriaId?: string, filterEstoque?: string }): Promise<produtos[]> => {
+  return repository.findAll(filters);
 };
 
 export const getProdutoById = async (id: bigint): Promise<produtos | null> => {
   return repository.findById(id);
 };
 
-export const createProduto = async (data: Omit<produtos, 'id' | 'criado_em'>): Promise<produtos> => {
-  const { sku, nome, categoria_id, estoque_minimo, marca } = data;
-  const newProduto = await repository.create({ sku, nome, categoria_id, estoque_minimo, marca });
-  return newProduto;
+export const createProduto = async (data: Prisma.produtosUncheckedCreateInput): Promise<produtos> => {
+  return repository.create(data);
 };
 
 export const updateProduto = async (id: bigint, data: Partial<Omit<produtos, 'id' | 'criado_em'>>): Promise<produtos> => {

@@ -7,11 +7,11 @@ export const estoqueKeys = {
   detail: (id: string) => ["estoque", id] as const,
 };
 
-export const useEstoque = (): UseQueryResult<EstoqueItem[], Error> => {
+export const useEstoque = (filters?: { search?: string; status?: string }): UseQueryResult<EstoqueItem[], Error> => {
   return useQuery<EstoqueItem[], Error>({
-    queryKey: estoqueKeys.all,
-    queryFn: () => estoqueService.getAll(),
-    staleTime: 1000 * 60 * 5, 
+    queryKey: ["estoque", filters?.search, filters?.status],
+    queryFn: () => estoqueService.getAll(filters),
+    staleTime: 1000 * 60 * 5,
   });
 };
 
@@ -22,6 +22,6 @@ export const useEstoqueItem = (
     queryKey: estoqueKeys.detail(id),
     queryFn: () => estoqueService.getById(id),
     enabled: !!id,
-    staleTime: 1000 * 60 * 5, 
+    staleTime: 1000 * 60 * 5,
   });
 };

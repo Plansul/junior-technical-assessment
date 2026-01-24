@@ -1,9 +1,37 @@
 import prisma from '@/lib/db';
-import { produtos } from '@/generated/prisma/client';
+import { Prisma, produtos } from '@/generated/prisma/client';
 
-export const findAll = async (): Promise<produtos[]> => {
+export const findAll = async (filters?: {
+  search?: string,
+  filterEstoque?: string,
+  categoriaId?: string,
+  ordem?: 'asc' | 'desc'
+}) => {
+  const where: Prisma.produtosWhereInput = {};
+
+  // Busca global: Nome, SKU ou Marca
+  if (filters?.search) {
+    where.OR = [
+      { nome: { contains: filters.search, mode: 'insensitive' } },
+      { sku: { contains: filters.search, mode: 'insensitive' } },
+      { marca: { contains: filters.search, mode: 'insensitive' } },
+    ];
+  }
+
+  // Filtro por Categoria específica
+  if (filters?.categoriaId && filters.categoriaId !== "all") {
+    where.categoria_id = BigInt(filters.categoriaId);
+  }
+
+  // Filtro de Estoque Baixo
+  if (filters?.filterEstoque === "baixo") {
+    where.estoque = { lte: 10 }; // Valor de exemplo
+  }
+
   return prisma.produtos.findMany({
+    where,
     include: { categorias: true },
+    orderBy: { criado_em: filters?.ordem || 'desc' }
   });
 };
 
@@ -14,17 +42,9 @@ export const findById = async (id: bigint): Promise<produtos | null> => {
   });
 };
 
-export const create = async (data: Omit<produtos, 'id' | 'criado_em'>): Promise<produtos> => {
-  const { sku, nome, categoria_id, estoque_minimo, marca } = data;
-
+export const create = async (data: Prisma.produtosUncheckedCreateInput): Promise<produtos> => {
   return prisma.produtos.create({
-    data: {
-      sku,
-      nome,
-      categoria_id,
-      estoque_minimo,
-      marca,
-    },
+    data,
   });
 };
 

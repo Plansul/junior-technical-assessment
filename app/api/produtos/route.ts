@@ -1,10 +1,18 @@
 import { NextResponse } from 'next/server';
 import * as service from '@/services/produtos.service';
 
-export async function GET() {
-  try {
-    const produtos = await service.getAllProdutos()
+export async function GET(request: Request) {
+  const { searchParams } = new URL(request.url);
+  const filters = {
+    search: searchParams.get("search") || undefined,
+    filterEstoque: searchParams.get("filterEstoque") || undefined,
+    categoriaId: searchParams.get("categoriaId") || undefined,
+    ordem: (searchParams.get("ordem") as 'asc' | 'desc') || undefined,
+  };
 
+  const produtos = await service.getAllProdutos(filters);
+
+  try {
     const produtosSerialized = JSON.parse(
       JSON.stringify(produtos, (key, value) =>
         typeof value === 'bigint' ? value.toString() : value

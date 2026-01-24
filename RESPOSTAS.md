@@ -65,3 +65,37 @@ Quando surgiram erros 500, analisei os logs do servidor no terminal. Identifique
 
 ##### 5. Testes manuais:
 Testei os fluxos completos: listagem de estoque, listagem de movimentações, criação de entrada, criação de saída, validação de estoque insuficiente, e verificação se o estoque era atualizado corretamente após cada movimentação.
+
+---
+
+### Parte 3 – Filtros, Ordenação e Buscas
+
+#### Descreva as correções e implementações realizadas
+Nesta etapa final, o objetivo foi transformar as tabelas estáticas em ferramentas dinâmicas de análise, implementando um sistema de filtragem e ordenação robusto que opera diretamente no servidor (Server-side filtering).
+
+##### No backend (Arquitetura e Lógica):
+- Filtragem Inteligente de Estoque: Implementei uma lógica condicional no Prisma para identificar o status de saúde dos produtos. Em vez de valores fixos, o sistema compara dinamicamente o campo estoque com o estoque_minimo de cada produto, permitindo filtrar itens "Esgotados" (0), "Críticos" (≤ estoque_mínimo) ou "OK" (> estoque_mínimo).
+- Busca Multicritério: Refatorei os repositories para suportar buscas globais usando o operador OR do Prisma, permitindo pesquisar simultaneamente por Nome, SKU ou Marca com sensibilidade a maiúsculas/minúsculas desativada (mode: 'insensitive').
+- Ordenação Dinâmica: Adicionei suporte a ordenação configurável (asc e desc) para todas as tabelas, com foco principal na cronologia das movimentações e produtos.
+
+##### No frontend (Interface e Experiência do Usuário):
+- Controle Reativo: Implementei componentes de Select e Input integrados ao estado do React, permitindo que o usuário filtre movimentações por tipo (entrada/saída) e produtos por categoria ou status de estoque.
+- Sincronização com React Query: Configurei as queryKeys dos hooks para incluírem todos os parâmetros de filtro. Isso garante que, ao alterar um filtro na UI, o cache seja invalidado e uma nova requisição seja disparada automaticamente para o backend.
+- UI Consistente: Mantive o padrão visual utilizando componentes do shadcn/ui, garantindo que os novos filtros fossem intuitivos e responsivos.
+
+#### Explique seu processo de análise e desenvolvimento
+
+##### 1. Planejamento de UX e Performance:
+Decidi realizar todos os filtros no backend. Embora o processamento no frontend fosse mais simples de implementar, o processamento no servidor garante que a aplicação continue rápida mesmo que o banco de dados cresça para milhares de registros.
+
+##### 3. Gerenciamento de Estado Assíncrono:
+O maior desafio foi garantir que a tabela atualizasse em tempo real. Resolvi isso vinculando o estado local dos filtros (search, status, ordem) diretamente às chaves de busca do React Query. Assim, a "conversa" entre frontend e backend tornou-se automática.
+
+##### 4. Validação da Lógica de Negócio:
+Para o filtro de status "Crítico", analisei que não bastava olhar apenas se o estoque era baixo, mas sim se ele estava abaixo do limite de segurança definido no cadastro de cada produto. Isso trouxe uma inteligência de negócio real para o módulo de estoque.
+
+##### 5. Refinamento de Tipagem:
+Atualizei as interfaces de Typescript em todas as camadas (Types -> Services -> Hooks) para garantir que novos parâmetros como categoriaId ou ordem fossem propagados com segurança de tipo, evitando erros em tempo de compilação.
+
+---
+

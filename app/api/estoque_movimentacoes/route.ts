@@ -1,11 +1,23 @@
-import { NextResponse } from "next/server";
 import { findAll } from "@/repositories/estoque_movimentacoes.repository";
 import { criarMovimentacao } from "@/services/estoque_movimentacoes.service";
+import { NextRequest, NextResponse } from "next/server";
 
-export async function GET() {
+export async function GET(req: NextRequest) {
     try {
-        const movimentacoes = await findAll();
+        const { searchParams } = new URL(req.url);
+        
+        // Capturando todos os filtros da URL
+        const filters = {
+            search: searchParams.get("search") || undefined,
+            tipo: searchParams.get("tipo") || undefined,
+            statusEstoque: searchParams.get("statusEstoque") || undefined,
+            ordem: (searchParams.get("ordem") as "asc" | "desc") || "desc",
+        };
 
+        // passando para o repository
+        const movimentacoes = await findAll(filters);
+
+        // Serialização
         const movimentacoesSerializadas = movimentacoes.map((mov) => ({
             id: mov.id.toString(),
             produto_id: mov.produto_id.toString(),
@@ -16,16 +28,13 @@ export async function GET() {
                 id: mov.produto.id.toString(),
                 nome: mov.produto.nome,
                 sku: mov.produto.sku,
+                estoque: mov.produto.estoque, 
             } : undefined,
         }));
 
         return NextResponse.json(movimentacoesSerializadas);
     } catch (error) {
-        console.error("Erro ao listar movimentações:", error);
-        return NextResponse.json(
-            { message: "Erro ao listar movimentações" },
-            { status: 500 }
-        );
+        return NextResponse.json({ message: "Erro" }, { status: 500 });
     }
 }
 
