@@ -11,7 +11,7 @@ export const createProdutoSchema = z.object({
 });
 
 export const updateProdutoSchema = z.object({
-  id: z.string(),
+  id: z.string().optional(),
   nome: z.string().min(1, "Nome é obrigatório").optional(),
   sku: z.string().min(1, "SKU é obrigatório").optional(),
   categoria_id: z.string().optional(),

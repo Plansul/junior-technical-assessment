@@ -61,7 +61,7 @@ export function EditCategoryModal({
           onSubmit={handleSubmit}
           defaultValues={{
             nome: category.nome,
-            descricao: category.descricao || "",
+            descricao: category.descricao ?? "",
           }}
           fields={formFields}
           submitButtonText="Salvar Alterações"

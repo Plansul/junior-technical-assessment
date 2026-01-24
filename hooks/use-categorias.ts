@@ -8,7 +8,7 @@ export const createCategoriaSchema = z.object({
 });
 
 export const updateCategoriaSchema = z.object({
-  id: z.string(),
+  id: z.string().optional(),
   nome: z.string().min(1, "Nome é obrigatório").optional(),
   descricao: z.string().optional(),
 });
