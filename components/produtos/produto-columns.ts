@@ -22,7 +22,7 @@ export const produtoColumns: ColumnDef<Produto>[] = [
     header: "Categoria",
     cell: ({ row }) => {
       const category = row.original.categorias;
-      return category ? category.nome : "N/A";
+      return category ? category.nome : "Sem Categoria";
     },
   },
   {
@@ -32,12 +32,15 @@ export const produtoColumns: ColumnDef<Produto>[] = [
   {
     accessorKey: "marca",
     header: "Marca",
+    cell: ({ row }) => row.getValue("marca") || "Genérico",
   },
   {
     accessorKey: "criado_em",
     header: "Criado Em",
     cell: ({ row }) => {
-      const date = new Date(row.getValue("criado_em"));
+      const dateStr = row.getValue("criado_em");
+      if (!dateStr) return "-";
+      const date = new Date(dateStr as string);
       return format(date, "dd/MM/yyyy HH:mm");
     },
   },

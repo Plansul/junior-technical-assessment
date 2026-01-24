@@ -62,6 +62,7 @@ export function EditProductModal({
 
   const handleSubmit = (data: z.infer<typeof updateProdutoSchema>) => {
     if (!product?.id) return;
+    
     updateProdutoMutation.mutate(
       { ...data, id: product.id },
       {
@@ -79,7 +80,7 @@ export function EditProductModal({
   return (
     <BaseModal
       title="Editar Produto"
-      description="Edite os detalhes do produto."
+      description="Edite os detalhes do produto selecionado."
       isOpen={isOpen}
       onClose={onClose}
     >
@@ -90,9 +91,9 @@ export function EditProductModal({
           defaultValues={{
             nome: product.nome,
             sku: product.sku,
-            categoria_id: product.categoria_id || undefined,
+            categoria_id: product.categoria_id || "",
             estoque_minimo: product.estoque_minimo || 0,
-            marca: product.marca || undefined,
+            marca: product.marca || "",
           }}
           fields={formFields}
           submitButtonText="Salvar Alterações"

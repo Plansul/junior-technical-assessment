@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { useEstoque, Estoque } from "@/hooks/use-estoque";
 import { DataTable } from "@/components/custom/data-table";
 import { EstoqueMovimentacaoModal } from "@/components/estoque/estoque-movimentacao-modal";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { Plus } from "lucide-react";
 import { ColumnDef } from "@tanstack/react-table";
 
@@ -29,7 +30,19 @@ const estoqueColumns: ColumnDef<Estoque>[] = [
 
 export function EstoqueView() {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [searchTerm, setSearchTerm] = useState("");
   const { data: estoque, isLoading } = useEstoque();
+
+  const filteredData = useMemo(() => {
+    if (!estoque) return [];
+    return estoque.filter((item) => {
+      const search = searchTerm.toLowerCase();
+      return (
+        item.produtos?.nome.toLowerCase().includes(search) ||
+        item.produtos?.sku.toLowerCase().includes(search)
+      );
+    });
+  }, [estoque, searchTerm]);
 
   return (
     <div className="space-y-4">
@@ -43,7 +56,19 @@ export function EstoqueView() {
         </Button>
       </div>
       
-      <DataTable columns={estoqueColumns} data={estoque || []} isLoading={isLoading} />
+      <DataTable 
+        columns={estoqueColumns} 
+        data={filteredData} 
+        isLoading={isLoading}
+        searchComponent={
+          <Input 
+            placeholder="Buscar por produto ou SKU..." 
+            className="max-w-sm" 
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+          />
+        }
+      />
       
       <EstoqueMovimentacaoModal 
         isOpen={isModalOpen} 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { useCategories, Categoria } from "@/hooks/use-categorias";
 import { DataTable } from "@/components/custom/data-table";
 import { Input } from "@/components/ui/input";
@@ -12,15 +12,27 @@ import { DeleteCategoryDialog } from "@/components/categorias/categoria-delete-d
 
 export function CategoriasView() {
   const { data: categories, isLoading, isError, error } = useCategories();
+  
+  // Estados para Controle de Modais
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
-  const [selectedCategory, setSelectedCategory] = useState<Categoria | null>(
-    null,
-  );
-  const [categoryIdToDelete, setCategoryIdToDelete] = useState<string | null>(
-    null,
-  );
+  
+  // Estados para Seleção de Dados
+  const [selectedCategory, setSelectedCategory] = useState<Categoria | null>(null);
+  const [categoryIdToDelete, setCategoryIdToDelete] = useState<string | null>(null);
+  
+  // Estado para o Campo de Busca
+  const [searchTerm, setSearchTerm] = useState("");
+
+  // Lógica de Filtragem (Busca Funcional)
+  const filteredCategories = useMemo(() => {
+    if (!categories) return [];
+    return categories.filter((cat) =>
+      cat.nome.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      (cat.descricao?.toLowerCase().includes(searchTerm.toLowerCase()) ?? false)
+    );
+  }, [categories, searchTerm]);
 
   const handleEdit = (id: string) => {
     const categoryToEdit = categories?.find((cat) => cat.id === id);
@@ -47,12 +59,17 @@ export function CategoriasView() {
     <>
       <DataTable
         columns={categoriaColumns}
-        data={categories || []}
+        data={filteredCategories} // Agora utiliza os dados filtrados
         onEdit={handleEdit}
         onDelete={handleDelete}
         isLoading={isLoading}
         searchComponent={
-          <Input placeholder="Buscar categorias..." className="max-w-sm" />
+          <Input 
+            placeholder="Buscar categorias..." 
+            className="max-w-sm" 
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)} // Vincula o input ao estado
+          />
         }
         actionButtons={[
           <Button key="new-category" onClick={() => setIsAddModalOpen(true)}>
@@ -65,11 +82,13 @@ export function CategoriasView() {
         isOpen={isAddModalOpen}
         onClose={() => setIsAddModalOpen(false)}
       />
+      
       <EditCategoryModal
         isOpen={isEditModalOpen}
         onClose={() => setIsEditModalOpen(false)}
         category={selectedCategory}
       />
+      
       <DeleteCategoryDialog
         isOpen={isDeleteModalOpen}
         onClose={() => setIsDeleteModalOpen(false)}
