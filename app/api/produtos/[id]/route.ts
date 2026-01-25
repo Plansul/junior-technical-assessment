@@ -57,10 +57,16 @@ export async function DELETE(
     const id = BigInt((await params).id);
     await service.deleteProduto(id);
     return new NextResponse(null, { status: 204 });
-  } catch (error) {
-    if (error instanceof Error && error.message.includes('not found')) {
+  } catch (error: any) {
+    console.error(error);
+
+    if (error.message.includes('not found')) {
       return NextResponse.json({ error: 'Produto não encontrado para exclusão' }, { status: 404 });
     }
-    return NextResponse.json({ error: 'Falha ao excluir produto' }, { status: 500 });
+
+    return NextResponse.json(
+      { error: error.message || 'Falha ao excluir produto' },
+      { status: 500 }
+    );
   }
 }

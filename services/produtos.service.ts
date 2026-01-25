@@ -18,5 +18,12 @@ export const updateProduto = async (id: bigint, data: Partial<Omit<produtos, 'id
 };
 
 export const deleteProduto = async (id: bigint): Promise<produtos> => {
-  return repository.remove(id);
+  try {
+    return await repository.remove(id);
+  } catch (error: any) {
+    if (error.code === 'P2003') {
+      throw new Error("Não é possível excluir o produto pois ele possui histórico de movimentações ou saldo em estoque.");
+    }
+    throw error;
+  }
 };

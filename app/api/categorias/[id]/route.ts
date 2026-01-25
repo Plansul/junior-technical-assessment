@@ -48,17 +48,21 @@ export async function PUT(
   }
 }
 
-export async function DELETE(
-  request: Request, { params }: Params
-) {
+export async function DELETE(request: Request, { params }: Params) {
   try {
     const id = BigInt((await params).id);
     await service.deleteCategoria(id);
     return new NextResponse(null, { status: 204 });
-  } catch (error) {
-    if (error instanceof Error && error.message.includes('not found')) {
-      return NextResponse.json({ error: 'Categoria não encontrada para exclusão' }, { status: 404 });
+  } catch (error: any) {
+    console.error(error);
+
+    if (error.message.includes('not found')) {
+      return NextResponse.json({ error: 'Categoria não encontrada' }, { status: 404 });
     }
-    return NextResponse.json({ error: 'Falha ao excluir categoria' }, { status: 500 });
+
+    return NextResponse.json(
+      { error: error.message || 'Falha ao excluir categoria' },
+      { status: 500 }
+    );
   }
 }

@@ -18,5 +18,12 @@ export const updateCategoria = async (id: bigint, data: Partial<Omit<categorias,
 };
 
 export const deleteCategoria = async (id: bigint): Promise<categorias> => {
-  return repository.remove(id);
+  try {
+    return await repository.remove(id);
+  } catch (error: any) {
+    if (error.code === 'P2003') {
+      throw new Error("Não é possível excluir! Existem produtos vinculados a esta categoria.");
+    }
+    throw error;
+  }
 };
