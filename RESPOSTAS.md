@@ -29,7 +29,7 @@ Meu foco foi a **consistência**. Analisei o schema do banco de dados para garan
 
 * **Módulo de Marcas:** Implementar um CRUD de marcas para evitar erros de digitação e permitir filtros por marca na listagem de produtos.
 * **Dashboard de Insights:** Painel visual destacando os itens mais vendidos e alertas automáticos de reposição para itens abaixo do estoque mínimo.
-* **Exclusão Lógica:** Adicionar coluna `deletado_em` para preservar o histórico de movimentações, evitando que dados órfãos quebrem relatórios antigos.
-* **Melhoria na UX de Movimentações:** No histórico de movimentações, adicionar filtros por período (data inicial e final) e um botão de **"Limpar Histórico"**.
+* **Exclusão Lógica:** Adicionar coluna `deletado_em` (em categorias e produtos) para preservar o histórico de movimentações, evitando que dados órfãos quebrem relatórios antigos.
+* **Melhoria na UX de Movimentações:** No histórico de movimentações, adicionar filtros por período (data inicial e final) e um botão de **"Deletar movimentação"** ou **"Limpar histórico"**.
     * *Nota:* Esta ação seria acompanhada de uma confirmação extra (Double Check), por ser uma operação crítica de limpeza de dados.
 * **Upload de Imagens:** Permitir o upload de fotos para os produtos, facilitando a identificação visual no gerenciamento do estoque.
